@@ -1,0 +1,290 @@
+.wrap {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--sys-border-hairline);
+  border-radius: 10px;
+  container-type: inline-size;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.table :is(th, td) {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+.table thead th {
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--sys-surface);
+  color: var(--sys-text-secondary);
+  padding-block: 9px;
+  white-space: nowrap;
+}
+.table tbody tr {
+  border-top: 1px solid var(--sys-border-hairline);
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table tbody tr:has(.target) {
+  position: relative;
+}
+.table tbody tr:has(.target):is(:hover, :focus-within) {
+  background: var(--sys-hover);
+}
+.target {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.target:focus-visible::after {
+  box-shadow: inset 0 0 0 2px var(--sys-accent);
+}
+.sub {
+  display: block;
+  font-size: 12px;
+  color: var(--sys-text-secondary);
+  font-weight: 400;
+  margin-top: 3px;
+}
+.course {
+  border-inline-start: 3px solid var(--course-color);
+  padding-inline-start: 10px;
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 88px;
+  max-width: 188px;
+}
+.track {
+  height: 6px;
+  border-radius: 6px;
+  flex: 1;
+  background: var(--sys-border-hairline);
+  overflow: hidden;
+}
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sys-accent);
+}
+.meter strong {
+  width: 48px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--sys-text-secondary);
+  font-size: 12px;
+}
+.action {
+  color: var(--sys-accent);
+  font-weight: 500;
+}
+.end {
+  text-align: right;
+}
+.table .end {
+  width: 1%;
+  padding-inline-start: 0;
+  color: var(--sys-text-secondary);
+}
+.week {
+  table-layout: fixed;
+}
+.week :is(th, td) {
+  border-inline-end: 1px solid var(--sys-border-hairline);
+  padding: 6px;
+}
+.week :is(th, td):last-child {
+  border-inline-end: 0;
+}
+.week thead th {
+  text-align: center;
+}
+.week tr > th:first-child {
+  width: 88px;
+  position: sticky;
+  left: 0;
+  background: var(--sys-panel);
+  z-index: 1;
+}
+.week thead tr > th:first-child {
+  background: var(--sys-surface);
+}
+.week tbody tr[data-today="true"] > th {
+  background: var(--sys-accent-tint);
+  color: var(--sys-accent);
+}
+.week tbody td {
+  height: 76px;
+  text-align: center;
+}
+.slot {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 3px solid var(--course-color);
+  background: color-mix(in srgb, var(--course-color) 9%, transparent);
+  overflow-wrap: anywhere;
+}
+.slot:hover {
+  background: color-mix(in srgb, var(--course-color) 16%, transparent);
+}
+.slot + .slot {
+  margin-top: 4px;
+}
+.slot strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.slot .sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.mobile {
+  display: none;
+}
+@container (max-width:610px) {
+  .table:not(.week) :is(th, td) {
+    padding: 10px 8px;
+  }
+  .table .optional {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .course {
+    padding-inline-start: 6px;
+  }
+  .meter {
+    min-width: 58px;
+    flex-direction: column-reverse;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .track {
+    flex: none;
+    width: 100%;
+  }
+  .meter strong {
+    text-align: left;
+  }
+  .table .end {
+    padding-inline: 0;
+  }
+}
+@container (max-width:460px) {
+  .status span {
+    display: none;
+  }
+  .table .end {
+    display: none;
+  }
+  .table .compact {
+    font-size: 12px;
+  }
+
+  .table .status {
+    min-width: 20px;
+  }
+}
+
+.wrap .table tbody :is(td, th),
+.table .target,
+.table .slot {
+  white-space: normal;
+}
+.table .target,
+.table .slot {
+  overflow-wrap: break-word;
+}
+.week {
+  min-width: calc(88px + 145px * var(--periods));
+}
+.short,
+.legend {
+  display: none;
+}
+.week th button {
+  display: block;
+}
+.week tbody td[colspan] {
+  height: auto;
+}
+.week .slot .sub {
+  white-space: normal;
+}
+.table .compact {
+  white-space: nowrap;
+}
+@container (max-width:610px) {
+  .week {
+    min-width: calc(54px + 76px * var(--periods));
+  }
+  .week tr > th:first-child {
+    width: 54px;
+  }
+  .week :is(td, th) {
+    padding: 3px;
+  }
+  .week .long {
+    display: none;
+  }
+  .week .short {
+    display: block;
+  }
+  .week tbody td {
+    height: 60px;
+  }
+  .week .slot {
+    padding: 6px 3px;
+    text-align: center;
+  }
+  .week .slot .sub {
+    justify-content: center;
+  }
+  .week th button,
+  .week th button .sub {
+    font-size: 11px;
+  }
+  .legend {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--sys-border-hairline);
+    font-size: 12px;
+    position: sticky;
+    left: 0;
+  }
+  .legend li {
+    border-left: 3px solid var(--course-color);
+    padding-left: 8px;
+  }
+  .legend strong {
+    margin-right: 6px;
+  }
+}

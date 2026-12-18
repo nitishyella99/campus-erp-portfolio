@@ -1,0 +1,767 @@
+.calendar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+  --v: 1px solid rgba(31, 35, 41, 0.06);
+  --h: 1px solid rgba(31, 35, 41, 0.04);
+}
+.top,
+.filters,
+.nav,
+.views,
+.kind {
+  display: flex;
+  align-items: center;
+}
+.top,
+.filters {
+  padding: 0 20px;
+  flex: none;
+}
+.top {
+  height: 42px;
+  gap: 18px;
+  margin-top: 8px;
+}
+.top h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.top button,
+.filters button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  height: 25px;
+  border-radius: 5px;
+  transition: background 0.15s;
+}
+.top button:hover,
+.filters button:hover {
+  background: var(--sys-hover);
+}
+.nav {
+  border: 1px solid var(--sys-border-hairline);
+  border-radius: 6px;
+}
+.nav button:first-child,
+.nav button:last-child {
+  padding: 0 6px;
+  color: var(--sys-text-secondary);
+}
+.nav button:nth-child(2) {
+  border-inline: var(--v);
+  border-radius: 0;
+}
+.views {
+  margin-left: auto;
+  padding: 2px;
+  background: var(--sys-canvas);
+  border-radius: 7px;
+  color: var(--sys-text-secondary);
+}
+.views button[aria-pressed="true"] {
+  background: var(--sys-panel);
+  box-shadow: 0 1px 3px #1f232921;
+  color: var(--sys-text-primary);
+}
+.filters {
+  height: 34px;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.filters button {
+  border-radius: 20px;
+  border: 1px solid var(--sys-border-hairline);
+  height: 24px;
+  color: var(--sys-text-secondary);
+}
+.filters button[aria-pressed="true"] {
+  background: var(--sys-active);
+  border-color: #34599530;
+  color: var(--sys-accent);
+}
+.filters i {
+  width: 7px;
+  height: 7px;
+  background: var(--color);
+  border-radius: 50%;
+}
+.filters span {
+  margin-left: auto;
+  color: var(--sys-text-secondary);
+  font-size: 12px;
+}
+.scroll {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+}
+.week {
+  min-width: 950px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  background: var(--sys-panel);
+  z-index: 2;
+  border-block: 1px solid var(--sys-border-hairline);
+}
+.headers,
+.strip,
+.grid {
+  display: grid;
+  grid-template-columns: 52px var(--days);
+}
+.headers > div:not(:first-child) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-left: var(--v);
+  height: 44px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sys-text-secondary);
+}
+.headers b {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  height: 26px;
+  width: 26px;
+  border-radius: 50%;
+  color: var(--sys-text-primary);
+}
+.headers > div[aria-current="date"] {
+  color: #345995;
+}
+.headers [aria-current] b {
+  color: white;
+  background: #345995;
+}
+.strip {
+  border-top: var(--v);
+  min-height: 38px;
+  position: relative;
+}
+.allDay {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--sys-text-muted);
+}
+.divider,
+.column {
+  border-left: var(--v);
+}
+.bands {
+  grid-column: 2/-1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: var(--days);
+  grid-auto-flow: dense;
+  padding: 5px 0;
+  row-gap: 4px;
+}
+.divider,
+.allDay {
+  grid-row: 1;
+}
+.grid {
+  position: relative;
+  flex: 1;
+  min-height: 680px;
+  margin-top: 14px;
+}
+.column {
+  position: relative;
+}
+.hour {
+  position: absolute;
+  left: 52px;
+  right: 0;
+  border-top: var(--h);
+}
+.hour time {
+  position: absolute;
+  right: 100%;
+  padding-right: 9px;
+  transform: translateY(-54%);
+  font-size: 11px;
+  color: var(--sys-text-secondary);
+}
+.now {
+  position: absolute;
+  height: 1.5px;
+  background: #da7422;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.now:before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: -3px;
+  top: -2.25px;
+  border-radius: 50%;
+  background: inherit;
+}
+.Classes {
+  --color: #345995;
+}
+.Exams {
+  --color: #da7422;
+}
+.Deadlines {
+  --color: #a59132;
+}
+.Notice {
+  --color: #625834;
+}
+.block,
+.kind {
+  color: color-mix(in srgb, var(--color) 70%, var(--sys-text-primary));
+  font-weight: 500;
+  gap: 6px;
+}
+.block {
+  border-radius: 4px;
+  border-left: 3px solid var(--color);
+  background: color-mix(in srgb, var(--color) 9%, transparent);
+  text-align: left;
+  transition: background 0.15s;
+  overflow: hidden;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  line-height: 15px;
+  display: block;
+  min-width: 0;
+}
+.block:hover {
+  background: color-mix(in srgb, var(--color) 15%, transparent);
+}
+.block:active {
+  transform: translateY(1px);
+}
+.block strong,
+.block span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.block strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+.block small {
+  float: right;
+  font-size: 10.5px;
+  font-weight: 450;
+}
+.block svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+.block span:last-child {
+  font-size: 11px;
+  font-weight: 450;
+}
+.slot {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+.milestone {
+  margin: 0 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.milestone span {
+  text-wrap: pretty;
+}
+.slot span:not(:last-child) {
+  white-space: normal;
+}
+.slot.Exams span:last-child {
+  white-space: normal;
+}
+.slot strong,
+.slot span:last-child {
+  flex-shrink: 0;
+}
+.agenda {
+  padding: 0 20px 20px;
+}
+.agenda h3 {
+  margin: 14px 0 8px;
+}
+.entry {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 4px;
+  white-space: normal;
+}
+.entry span {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.empty {
+  position: sticky;
+  left: 0;
+  bottom: 45%;
+  width: fit-content;
+  margin: 20px auto;
+  background: var(--sys-panel);
+  padding: 8px 14px;
+  color: var(--sys-text-secondary);
+}
+@media (max-width: 650px) {
+  .top,
+  .filters {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .top h2 {
+    font-size: 14px;
+    line-height: 16px;
+  }
+  .top button,
+  .filters button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .views svg {
+    display: none;
+  }
+  .filters span {
+    font-size: 10px;
+    text-align: right;
+  }
+  .entry {
+    flex-wrap: wrap;
+  }
+  .entry span {
+    flex-shrink: 1;
+  }
+}
+
+.teachingHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--sys-border-hairline);
+  flex-wrap: wrap;
+}
+.teachingHeader h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.teachingHeader span {
+  font-size: 12px;
+  color: var(--sys-text-secondary);
+}
+.teachingHeader select {
+  margin-left: auto;
+  max-width: 210px;
+  min-width: 0;
+  background: var(--sys-panel);
+  border: 1px solid var(--sys-border-hairline);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.teachingWeek {
+  min-height: 0;
+}
+.teachingWeek .grid {
+  flex: none;
+  height: calc(var(--hours) * 96px);
+  min-height: 0;
+  border-bottom: var(--v);
+}
+.teachingWeek .slot {
+  padding: 7px;
+  line-height: 16px;
+}
+.teachingWeek .slot .manage {
+  margin-top: auto;
+  padding-top: 3px;
+}
+.teachingWeek .slot.Exams .manage {
+  margin-top: 3px;
+}
+.teachingWeek .milestone span {
+  white-space: normal;
+}
+.teachingHeader .examPeriod {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--sys-accent-tint);
+  color: var(--sys-accent);
+}
+.examPeriod:hover {
+  text-decoration: underline;
+}
+.teachingWeek .headers > div:not(:first-child) {
+  height: 36px;
+}
+
+.teachingSlot {
+  --color: var(--course-color);
+  padding: 5px 6px;
+  line-height: 14px;
+  border-radius: 6px;
+  color: var(--sys-text-primary);
+  background: color-mix(in srgb, var(--color) 12%, var(--sys-panel));
+}
+.teachingSlot:hover,
+.teachingSlot:focus-visible {
+  background: color-mix(in srgb, var(--color) 20%, var(--sys-panel));
+  outline: 1px solid var(--color);
+}
+.teachingSlot.slot span:not(:last-child),
+.teachingSlot strong {
+  white-space: nowrap;
+}
+.teachingSlot small {
+  max-width: 55%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.teachingSlot .manage:last-child {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: color-mix(in srgb, var(--color) 54%, var(--sys-text-primary));
+  margin-top: 2px;
+}
+.manage svg:last-child {
+  margin: 0 0 0 auto;
+}
+.teachingSlot.entry {
+  padding: 12px;
+  gap: 12px;
+  align-items: center;
+}
+.teachingSlot.entry small {
+  float: none;
+  margin-left: 8px;
+}
+.teachingSlot.entry .manage {
+  gap: 4px;
+}
+@media (max-width: 650px) {
+  .teachingHeader {
+    padding: 8px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .teachingHeader select {
+    margin-left: 0;
+    width: 55%;
+  }
+  .teachingSlot.entry {
+    gap: 6px;
+  }
+  .teachingSlot.entry strong {
+    width: 100%;
+  }
+}
+
+.dateToolbar {
+  height: auto;
+  min-height: 42px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dateToolbar .nav button {
+  height: 30px;
+  width: 31px;
+}
+.dateToolbar .returnToday {
+  color: var(--sys-accent);
+  padding-inline: 6px;
+}
+.dateToolbar .nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.datePicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 144px;
+  height: 30px;
+  padding-inline: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-inline: var(--v);
+  white-space: nowrap;
+}
+.datePicker svg {
+  color: var(--sys-text-secondary);
+}
+.datePicker:hover {
+  background: var(--sys-hover);
+}
+.datePicker:focus-within {
+  outline: 2px solid var(--sys-accent);
+  outline-offset: -2px;
+}
+.datePicker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.datePicker input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.dayHeading {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.dayHeading:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dayHeading:enabled:hover,
+.dayHeading:focus-visible {
+  background: var(--sys-accent-tint);
+  color: var(--sys-accent);
+}
+.noSchedule {
+  padding: 44px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--sys-border-hairline);
+  color: var(--sys-text-secondary);
+}
+.noSchedule div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.dateToolbar + .filters {
+  flex-wrap: wrap;
+  height: auto;
+  row-gap: 8px;
+  padding-block: 4px;
+}
+@media (max-width: 650px) {
+  .dateToolbar .views {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .dateToolbar .views button {
+    flex: 1;
+  }
+  .dateToolbar .views {
+    margin-left: auto;
+  }
+  .dateToolbar .nav {
+    margin-right: 2px;
+  }
+  .dateToolbar + .filters > span {
+    display: none;
+  }
+}
+
+:global([data-student]) .block {
+  color: color-mix(in srgb, var(--color) 38%, var(--sys-text-primary));
+}
+:global([data-student]) .calendar {
+  --v: 1px solid var(--sys-border-hairline);
+}
+:global([data-student]) .entry {
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+}
+:global([data-student]) .entry strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:global([data-student]) .agenda h3 {
+  font-size: 14px;
+  margin-top: 18px;
+}
+:global([data-student]) .dateToolbar button,
+:global([data-student]) .filters button {
+  min-height: 32px;
+}
+:global([data-student]) .dateToolbar .nav {
+  gap: 0;
+}
+:global([data-student]) .dateToolbar .datePicker {
+  height: 34px;
+}
+@media (max-width: 650px) {
+  :global([data-student]) .agenda {
+    padding: 0 12px 16px;
+  }
+  :global([data-student]) .entry {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    text-align: left;
+    row-gap: 4px;
+  }
+  :global([data-student]) .entry span {
+    grid-column: 2;
+    margin: 0;
+    white-space: normal;
+  }
+  :global([data-student]) .dateToolbar button,
+  :global([data-student]) .filters button {
+    min-height: 38px;
+  }
+  :global([data-student]) .dateToolbar .nav button {
+    width: 38px;
+  }
+  :global([data-student]) .dateToolbar .datePicker {
+    height: 38px;
+  }
+  :global([data-student]) .filters {
+    justify-content: space-between;
+  }
+  :global([data-student]) .filters button {
+    flex: 1;
+  }
+}
+
+:global([data-student]) .headers > div[aria-current="date"] {
+  color: var(--sys-accent);
+}
+:global([data-student]) .calendar {
+  min-width: 0;
+}
+:global([data-student]) .filters {
+  padding-inline: 6px;
+}
+@media (min-width: 651px) {
+  :global([data-student]) .filters {
+    padding-inline: 20px;
+  }
+}
+
+.examHeader, .examFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 20px 0;
+}
+.examHeader > div { margin-right: auto }
+.examHeader span, .examFilters span, .examWeek section > div > span {
+  font-size: 12px;
+  color: var(--sys-text-secondary);
+}
+.examFilters {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--sys-border-hairline);
+}
+.examFilters span { margin-left: auto }
+.examFilters select {
+  min-height: 36px;
+  max-width: 100%;
+  background: var(--sys-panel);
+  border: 1px solid var(--sys-border-control);
+  border-radius: 7px;
+  padding-inline: 10px;
+}
+.examWeek { padding: 4px 20px 24px }
+.examWeek section {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  border-top: 1px solid var(--sys-border-hairline);
+  padding: 12px 0;
+  align-items: start;
+}
+.examDate {
+  display: grid;
+  justify-items: start;
+  padding: 8px;
+  color: var(--sys-text-secondary);
+  font-size: 12px;
+  border-radius: 8px;
+}
+.examDate strong { font-size: 16px; font-weight: 600; color: var(--sys-text-primary) }
+.examDate:hover, .examDate[aria-current] { background: var(--sys-active) }
+.examWeek section > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 17rem), 1fr));
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+.examWeek section > div > span { padding-block: 16px }
+.examWeek .sitting {
+  display: grid;
+  position: relative;
+  justify-content: stretch;
+  text-align: left;
+  gap: 4px;
+  background: var(--sys-surface);
+  border-radius: 8px;
+  border-left: 3px solid var(--sys-accent);
+  padding: 10px 36px 10px 14px;
+  transition: background-color .18s;
+}
+.sitting > svg { position: absolute; right: 12px; top: calc(50% - 8px); color: var(--sys-text-secondary) }
+.sitting strong { font-weight: 600; font-size: 14px; overflow-wrap: anywhere }
+.sitting span { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--sys-text-secondary) }
+.sitting span:first-child { color: var(--sys-accent); font-weight: 600 }
+.examWeek .sitting:hover { background: var(--sys-active) }
+@media (max-width: 650px) {
+  .examHeader, .examFilters { padding-inline: 12px; gap: 8px }
+  .examHeader > div { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between }
+  .examHeader h2 { font-size: 17px }
+  .examHeader a { flex: 1 }
+  .examFilters { padding-block: 10px }
+  .examFilters select { min-width: 0; flex: 1 1 0; min-height: 40px }
+  .examFilters select:first-child { flex-grow: 1.6 }
+  .examFilters span { display: none }
+  .examWeek { padding-inline: 10px }
+  .examWeek section { grid-template-columns: 72px 1fr }
+  .examDate strong { font-size: 14px }
+}
