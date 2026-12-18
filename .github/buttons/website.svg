@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="274" height="40" viewBox="0 0 274 40" role="img" aria-label="View live website · Coming soon">
-  <rect width="274" height="40" rx="8" fill="#e8edf3"/>
-  <text x="137" y="25" fill="#475569" font-family="Arial, sans-serif" font-weight="600" font-size="15" text-anchor="middle">View live website · Coming soon</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="40" viewBox="0 0 176 40" role="img" aria-label="View live website">
+  <rect width="176" height="40" rx="8" fill="#155e55"/>
+  <text x="77" y="25" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600" font-size="15" text-anchor="middle">View live website</text>
+  <path d="M146 20h13m-5-5 5 5-5 5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

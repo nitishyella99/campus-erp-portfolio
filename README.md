@@ -2,7 +2,9 @@
 
 **A product design case study and working prototype for four university roles**
 
-![View live website · Coming soon](.github/buttons/website.svg)  [![View screens](.github/buttons/screens.svg)](screens)  [![Run locally](.github/buttons/setup.svg)](#local-setup)
+[![View live website](.github/buttons/website.svg)](https://campus-erp-portfolio.vercel.app)  [![View screens](.github/buttons/screens.svg)](screens)  [![Run locally](.github/buttons/setup.svg)](#local-setup)
+
+The live demo uses read-only sample records. Run the project locally to save changes or upload files.
 
 A student sees 74.6% attendance. A lecturer needs to know which classes still have missing entries. A department head needs to know whether two flagged records represent two students or two courses taken by one student. The same data has to answer three different questions.
 
