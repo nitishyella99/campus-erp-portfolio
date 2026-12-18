@@ -2,11 +2,13 @@
 
 **A product design case study and working prototype for four university roles**
 
+![View live website · Coming soon](.github/buttons/website.svg)  [![View screens](.github/buttons/screens.svg)](screens)  [![Run locally](.github/buttons/setup.svg)](#local-setup)
+
 A student sees 74.6% attendance. A lecturer needs to know which classes still have missing entries. A department head needs to know whether two flagged records represent two students or two courses taken by one student. The same data has to answer three different questions.
 
 Campus ERP explores how a university portal can present those distinctions while keeping the underlying records, academic term and navigation consistent. The fourth workspace gives system administrators visibility into the responsibilities and system checks that support those workflows.
 
-[Faculty](#faculty) · [Head of Department](#head-of-department) · [System Admin](#system-admin) · [Student](#student) · [Local setup](#local-setup)
+[Faculty](#faculty) · [Head of Department](#head-of-department) · [System Admin](#system-admin) · [Student](#student) · [Tech stack](#implementation-and-scope)
 
 ## Where campus portals fail
 
